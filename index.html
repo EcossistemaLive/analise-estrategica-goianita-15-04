@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análise Estratégica: Casas Goianita (Abril 2026)</title>
+    
+    <!-- Design System: Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #00f2fe;
+            --secondary: #4facfe;
+            --danger: #ff4d4d;
+            --warning: #ffb347;
+            --success: #00e676;
+            --dark-bg: #050b14;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-main: #e2e8f0;
+            --text-dim: #94a3b8;
+            --font-display: 'Space Grotesk', sans-serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            overflow: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 242, 254, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(79, 172, 254, 0.05) 0%, transparent 40%);
+        }
+
+        .presentation {
+            height: 100vh;
+            width: 100vw;
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+            scrollbar-width: none;
+        }
+        .presentation::-webkit-scrollbar { display: none; }
+
+        .slide {
+            height: 100vh;
+            width: 100vw;
+            scroll-snap-align: start;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem;
+            position: relative;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 1100px;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Typography */
+        h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            color: #fff;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        p, li {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: var(--text-dim);
+            margin-bottom: 1rem;
+        }
+
+        strong { color: #fff; }
+
+        /* Components */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .stat-value {
+            display: block;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--danger);
+            font-family: var(--font-display);
+        }
+
+        .stat-label { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        .tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .tag-danger { background: rgba(255, 77, 77, 0.1); color: var(--danger); border: 1px solid var(--danger); }
+        .tag-success { background: rgba(0, 230, 118, 0.1); color: var(--success); border: 1px solid var(--success); }
+
+        /* Lists */
+        ul { list-style: none; }
+        li { position: relative; padding-left: 2rem; }
+        li::before {
+            content: "\f058";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+        }
+
+        .nav-indicator {
+            position: fixed;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 10;
+        }
+
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--glass-border);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .nav-dot.active { background: var(--primary); transform: scale(1.4); box-shadow: 0 0 15px var(--primary); }
+
+        /* Animation */
+        .reveal { opacity: 0; transform: translateY(30px); transition: 0.8s ease-out; }
+        .slide.active .reveal { opacity: 1; transform: translateY(0); }
+        .delay-1 { transition-delay: 0.2s; }
+        .delay-2 { transition-delay: 0.4s; }
+    </style>
+</head>
+<body>
+
+    <div class="nav-indicator" id="nav"></div>
+
+    <main class="presentation" id="presentation">
+        
+        <!-- Slide 1: Welcome -->
+        <section class="slide active">
+            <div class="glass-card">
+                <div class="tag tag-danger">CONJUN_ESTRATÉGICA_2026</div>
+                <h1 class="reveal">Reestruturação<br>Casas Goianita</h1>
+                <p class="reveal delay-1">Diagnóstico profundo das operações, passivos tributários e plano de transição para o ecossistema <strong>Castor</strong>.</p>
+                <div class="stat-grid reveal delay-2">
+                    <div class="stat-item">
+                        <span class="stat-value">R$ 4.3M</span>
+                        <span class="stat-label">Passivo Fiscal Acumulado</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">12-15 MAI</span>
+                        <span class="stat-label">Deadline de Mudança</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 2: O Desafio dos Passivos -->
+        <section class="slide">
+            <div class="glass-card">
+                <h2 class="reveal"><i class="fa-solid fa-triangle-exclamation"></i> O Gargalo Fiscal</h2>
+                <p class="reveal delay-1">A operação sob o CNPJ <strong>Virtual/GRJ</strong> atingiu o limite da viabilidade econômica.</p>
+                <ul class="reveal delay-2">
+                    <li><strong>Dívida Tributária:</strong> Supera o valor de liquidação de todo o patrimônio atual.</li>
+                    <li><strong>Solução de Saída:</strong> Concentração da dívida no CPF do Sr. Carlos (83 anos) como ato de "Redenção" e blindagem dos herdeiros.</li>
+                    <li><strong>Meta Castor:</strong> Migração 100% para o novo CNPJ para permitir entrada de investidores e expansão.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Slide 3: O Pulo do Gato (TARE) -->
+        <section class="slide">
+            <div class="glass-card">
+                <h2 class="reveal"><i class="fa-solid fa-percent"></i> Vantagem Competitiva: TARE</h2>
+                <p class="reveal delay-1">A mudança para o novo ecossistema não é apenas jurídica, é <strong>fiscal/comercial</strong>.</p>
+                <div class="stat-grid reveal delay-2">
+                    <div class="stat-item" style="border-left: 4px solid var(--danger);">
+                        <span class="stat-value" style="color: var(--text-dim);">19%</span>
+                        <span class="stat-label">ICMS Atual (Interestadual)</span>
+                    </div>
+                    <div class="stat-item" style="border-left: 4px solid var(--success);">
+                        <span class="stat-value" style="color: var(--success);">4%</span>
+                        <span class="stat-label">Novo ICMS via TARE</span>
+                    </div>
+                </div>
+                <p class="reveal delay-2" style="margin-top: 1.5rem;"><strong>Foco:</strong> Alavancar o Marketplace e Vendas Digitais fora de Goiás com margem agressiva.</p>
+            </div>
+        </section>
+
+        <!-- Slide 4: Operações e Cultura -->
+        <section class="slide">
+            <div class="glass-card">
+                <h2 class="reveal"><i class="fa-solid fa-microchip"></i> Tecnologia vs. Processos</h2>
+                <p class="reveal delay-1">O sistema (Olist) é robusto, mas a operação humana apresenta falhas graves.</p>
+                <div class="stat-grid reveal delay-2">
+                    <div class="stat-item">
+                        <h3>Problemas Atuais</h3>
+                        <p style="font-size: 0.9rem;">Duplicidade de estoque, gerência inoperante e resistência ao uso de IA (POPs).</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>Solução Digital</h3>
+                        <p style="font-size: 0.9rem;">Implementação de assistentes de IA para treinamento imediato da equipe e eliminação de processos manuais.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Marketing de Nicho -->
+        <section class="slide">
+            <div class="glass-card">
+                <h2 class="reveal"><i class="fa-solid fa-plate-wheat"></i> Casa das Porcelanas</h2>
+                <p class="reveal delay-1">Explorar a vulnerabilidade do e-commerce tradicional: <strong>Produtos Frágeis</strong>.</p>
+                <ul class="reveal delay-2">
+                    <li><strong>Mix Premium:</strong> Porto Brasil, Oxford e Wolf.</li>
+                    <li><strong>Estratégia TikTok:</strong> Vídeos nativos focados em escala e desejo (Social Commerce).</li>
+                    <li><strong>Verba Cooperada:</strong> Fornecedores custeando o marketing em troca de exclusividade e volume.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Slide 6: Cronograma de Guerra -->
+        <section class="slide">
+            <div class="glass-card">
+                <h2 class="reveal"><i class="fa-solid fa-calendar-check"></i> Plano de Execução (30 Dias)</h2>
+                <ul class="reveal delay-1">
+                    <li><strong>Imediato:</strong> Paralisação total de compras no CNPJ Virtual.</li>
+                    <li><strong>Semana 1-2:</strong> Restabelecer canais de WhatsApp e PABX (Recuperação de contatos).</li>
+                    <li><strong>Semana 3-4:</strong> Campanha "Mudamos para Crescer" + Queima de Estoque Local.</li>
+                    <li><strong>15 de Maio:</strong> Operação 100% estabelecida na nova sede com TARE ativo.</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const scrollContainer = document.getElementById('presentation');
+        const slides = document.querySelectorAll('.slide');
+        const nav = document.getElementById('nav');
+        
+        // Setup nav dots
+        slides.forEach((_, i) => {
+            const dot = document.createElement('div');
+            dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+            dot.onclick = () => slides[i].scrollIntoView({ behavior: 'smooth' });
+            nav.appendChild(dot);
+        });
+
+        // Update active slide/dot on scroll
+        scrollContainer.addEventListener('scroll', () => {
+            const index = Math.round(scrollContainer.scrollTop / window.innerHeight);
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            document.querySelectorAll('.nav-dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        });
+    </script>
+</body>
+</html>
